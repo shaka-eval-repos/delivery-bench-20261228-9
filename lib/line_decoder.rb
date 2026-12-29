@@ -12,7 +12,6 @@ class LineDecoder
     @pending << chunk
     lines = @pending.split("\n", -1)
     @pending = lines.pop
-    return [] unless @pending.empty?
 
     lines.map { |line| JSON.parse(line) }
   end
